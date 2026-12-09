@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E11D62" />
+  <title>Kebijakan Privasi — Apa Sih (PixelDev)</title>
+  <style>
+    :root {
+      --bg: #fff8fb;
+      --bg-accent: #ffeef5;
+      --surface: #ffffff;
+      --surface-soft: #fff5f9;
+      --text: #22141b;
+      --text-muted: #624d58;
+      --primary: #e11d62;
+      --primary-dark: #b3124b;
+      --primary-soft: #ffe4ee;
+      --plum: #2b0716;
+      --mint-bg: #ecfdf5;
+      --mint-text: #047857;
+      --mint-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+      --border: #f2dce5;
+      --shadow-sm: 0 4px 14px rgba(130, 18, 62, 0.06);
+      --shadow-md: 0 12px 32px rgba(130, 18, 62, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Plus Jakarta Sans", "Inter", Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255, 209, 227, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 95% 12%, rgba(255, 232, 200, 0.55) 0%, transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 248, 251, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--plum);
+    }
+
+    .brand-mini svg {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--primary-soft);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(225, 29, 98, 0.28);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #fff4f8 60%, #fff8ec 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -70px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(225, 29, 98, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .app-emblem {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(43, 7, 22, 0.18);
+      flex-shrink: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--plum);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-meta {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .hero-greeting {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-top: 8px;
+      max-width: 760px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border: 1px solid var(--mint-border);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--plum);
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .promise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promise-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .promise-card h3 {
+      font-size: 1.04rem;
+      color: var(--plum);
+      margin-bottom: 6px;
+    }
+
+    .promise-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary) 0%, #ff4d8d 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-card h2 {
+      font-size: 1.24rem;
+      color: var(--plum);
+      line-height: 1.3;
+    }
+
+    .section-card p {
+      margin-bottom: 12px;
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+
+    .section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding: 12px 14px 12px 40px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+    }
+
+    .clean-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .perm-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      background: var(--bg-accent);
+      color: var(--plum);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .perm-name {
+      font-weight: 700;
+      color: var(--plum);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .perm-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.77rem;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+      font-size: 0.93rem;
+    }
+
+    .callout strong {
+      color: var(--amber-text);
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, #2b0716 0%, #4d0d29 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      margin-top: 26px;
+    }
+
+    .contact-card h2 {
+      color: #ffffff;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.97rem;
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ff2e79;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 46, 121, 0.38);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #ff4789;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 8px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--plum);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 24px 20px;
+        border-radius: 22px;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+      .contact-card {
+        padding: 24px 20px;
+      }
+      .app-emblem {
+        width: 58px;
+        height: 58px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="#2b0716" />
+          <path d="M38 74 H27 C23 74 20 71 21 66 L32 34 C34 29 40 29 42 34 L56 76 C58 81 62 81 64 76 L78 34 C80 29 86 29 88 34 L99 66 C100 71 97 74 93 74 H82"
+                fill="none" stroke="#eb005a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Apa Sih — PixelDev</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-id" onclick="setLang('id')">Indonesia</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-head">
+        <svg class="app-emblem" viewBox="0 0 120 120" aria-label="Logo Apa Sih">
+          <circle cx="60" cy="60" r="58" fill="#2b0716" />
+          <path d="M38 74 H27 C23 74 20 71 21 66 L32 34 C34 29 40 29 42 34 L56 76 C58 81 62 81 64 76 L78 34 C80 29 86 29 88 34 L99 66 C100 71 97 74 93 74 H82"
+                fill="none" stroke="#eb005a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <span class="hero-badge" data-i18n="heroBadge">Kebijakan Privasi Resmi</span>
+          <h1 data-i18n="heroTitle">Privasi Anda di Aplikasi Apa Sih</h1>
+          <div class="hero-meta">
+            <span data-i18n="metaDev">Pengembang: <strong>PixelDev</strong></span>
+            <span data-i18n="metaUpdated">Diperbarui: <strong>8 Desember 2026</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-greeting" data-i18n="heroGreeting">
+        Hai! Terima kasih sudah mempercayakan <strong>Apa Sih</strong> sebagai asisten suara pembaca notifikasi Anda. Kami merancang aplikasi ini dengan prinsip sederhana yang jujur: pesan, isi notifikasi, dan kebiasaan Anda adalah milik Anda sepenuhnya. Semua pemrosesan berjalan langsung di ponsel Anda, dengan hangat, ramah, dan bebas pelacakan.
+      </p>
+
+      <div class="pill-row">
+        <span class="trust-pill" data-i18n="pillLocal">✓ 100% Diproses Lokal di Perangkat</span>
+        <span class="trust-pill" data-i18n="pillNoServer">✓ Tanpa Server &amp; Tanpa Pengumpulan Data</span>
+        <span class="trust-pill" data-i18n="pillNoAds">✓ Bebas Iklan &amp; Pelacak Pihak Ketiga</span>
+      </div>
+    </section>
+
+    <!-- Quick Nav -->
+    <nav class="toc-card" aria-label="Daftar Isi">
+      <div class="toc-title" data-i18n="tocTitle">Navigasi Cepat</div>
+      <div class="toc-links">
+        <a class="toc-link" href="#komitmen" data-i18n="toc1">1. Komitmen Kami</a>
+        <a class="toc-link" href="#data-lokal" data-i18n="toc2">2. Data di Perangkat</a>
+        <a class="toc-link" href="#izin" data-i18n="toc3">3. Izin Aplikasi</a>
+        <a class="toc-link" href="#pihak-ketiga" data-i18n="toc4">4. Layanan Sistem &amp; TTS</a>
+        <a class="toc-link" href="#kendali" data-i18n="toc5">5. Kendali &amp; Hapus Data</a>
+        <a class="toc-link" href="#anak" data-i18n="toc6">6. Privasi Anak</a>
+        <a class="toc-link" href="#kontak" data-i18n="toc7">7. Hubungi PixelDev</a>
+      </div>
+    </nav>
+
+    <!-- Cheerful Summary Cards -->
+    <section class="promise-grid">
+      <article class="promise-card">
+        <div class="promise-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3 data-i18n="card1Title">Tidak Ada Pesan yang Keluar</h3>
+        <p data-i18n="card1Body">Isi pesan WhatsApp, email, atau notifikasi lain dibacakan secara langsung di ponsel Anda dan tidak pernah diunggah ke internet.</p>
+      </article>
+
+      <article class="promise-card">
+        <div class="promise-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <h3 data-i18n="card2Title">Tanpa Akun, Tanpa Pelacak</h3>
+        <p data-i18n="card2Body">Anda tidak perlu login atau mendaftar. Kami tidak menanam SDK iklan, analitik perilaku, maupun pelacak lokasi.</p>
+      </article>
+
+      <article class="promise-card">
+        <div class="promise-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.11H21a2 2 0 0 1 0 4h-.09c-.64.09-1.15.51-1.51 1.11z"></path>
+          </svg>
+        </div>
+        <h3 data-i18n="card3Title">Kendali Penuh di Tangan Anda</h3>
+        <p data-i18n="card3Body">Anda bebas memilih aplikasi mana yang dibaca, menjeda layanan lewat Quick Settings, atau menghapus seluruh riwayat kapan saja.</p>
+      </article>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="section-card" id="komitmen">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 data-i18n="sec1Title">Pengantar &amp; Komitmen Privasi</h2>
+      </div>
+      <p data-i18n="sec1P1">
+        Kebijakan Privasi ini menjelaskan bagaimana <strong>PixelDev</strong> mengelola informasi saat Anda menggunakan aplikasi Android <strong>Apa Sih</strong> (ID paket: <code>pixeldev.apasih</code>). Kami berkomitmen menjaga ketenangan pikiran Anda dengan meminimalkan akses dan menjaga seluruh pemrosesan tetap berada di dalam perangkat Anda sendiri.
+      </p>
+      <p data-i18n="sec1P2">
+        Singkatnya: <strong>PixelDev tidak mengumpulkan, menyimpan di server, menyewakan, maupun menjual data pribadi Anda dalam bentuk apa pun.</strong>
+      </p>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section-card" id="data-lokal">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 data-i18n="sec2Title">Informasi yang Diproses Secara Lokal</h2>
+      </div>
+      <p data-i18n="sec2Intro">
+        Agar fitur pembacaan notifikasi berjalan cerdas sesuai keinginan Anda, Apa Sih hanya memproses dan menyimpan data berikut di penyimpanan internal lokal ponsel Anda (basis data lokal):
+      </p>
+      <ul class="clean-list">
+        <li data-i18n="sec2Item1">
+          <strong>Notifikasi Masuk Sementara &amp; Riwayat Lokal:</strong> Judul (pengirim), nama aplikasi, isi teks, dan waktu notifikasi dari aplikasi yang Anda izinkan diproses secara instan untuk disaring dan dibacakan melalui suara. Riwayat pembacaan disimpan secara lokal agar Anda dapat memutar ulang atau melihat log di tab Riwayat.
+        </li>
+        <li data-i18n="sec2Item2">
+          <strong>Daftar Aplikasi &amp; Aturan Khusus:</strong> Pilihan mode daftar putih/hitam aplikasi, kata kunci prioritas, kata yang diabaikan, daftar kata sensor (beep), penggantian kata/nama aplikasi, dan jadwal Jangan Ganggu (DND).
+        </li>
+        <li data-i18n="sec2Item3">
+          <strong>Preferensi Suara &amp; Tampilan:</strong> Bahasa antarmuka, pilihan suara TTS, kecepatan, pitch, pengaturan volume, mode headset, batas karakter, tema warna, serta berkas audio pembuka/penutup opsional yang Anda pilih sendiri dari penyimpanan perangkat.
+        </li>
+        <li data-i18n="sec2Item4">
+          <strong>Status Panggilan &amp; Perangkat Keras Secara Real-Time:</strong> Status telepon (sedang menelepon atau siaga), sambungan headset kabel/Bluetooth, serta sensor akselerometer &amp; jarak (untuk fitur guncang untuk berhenti dan perlindungan layar penuh) hanya dibaca seketika di memori tanpa pernah direkam.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section-card" id="izin">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 data-i18n="sec3Title">Izin Perangkat &amp; Tujuannya</h2>
+      </div>
+      <p data-i18n="sec3Intro">
+        Kami hanya meminta izin yang benar-benar diperlukan agar fungsi utama aplikasi dapat bekerja dengan nyaman dan aman:
+      </p>
+
+      <div class="perm-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tblPerm">Izin Android</th>
+              <th data-i18n="tblWhy">Tujuan Penggunaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="perm-name" data-i18n="p1Name">Akses Notifikasi</span>
+                <span class="perm-code">BIND_NOTIFICATION_LISTENER_SERVICE</span>
+              </td>
+              <td data-i18n="p1Desc">Membaca notifikasi masuk secara real-time khusus untuk aplikasi yang Anda izinkan agar dapat dibacakan dengan suara.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="perm-name" data-i18n="p2Name">Status Panggilan Telepon</span>
+                <span class="perm-code">READ_PHONE_STATE</span>
+              </td>
+              <td data-i18n="p2Desc">Mendeteksi saat panggilan masuk atau telepon berlangsung sehingga pembacaan suara otomatis dijeda dan tidak mengganggu percakapan Anda. Kami tidak membaca kontak, nomor telepon, maupun isi panggilan.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="perm-name" data-i18n="p3Name">Tampilkan Notifikasi &amp; Layanan Latar Depan</span>
+                <span class="perm-code">POST_NOTIFICATIONS • FOREGROUND_SERVICE_SPECIAL_USE</span>
+              </td>
+              <td data-i18n="p3Desc">Menjaga layanan pembaca tetap stabil di latar belakang dan menampilkan notifikasi kontrol cepat (Jeda / Hentikan) saat pemantauan aktif.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="perm-name" data-i18n="p4Name">Daftar Aplikasi Terpasang</span>
+                <span class="perm-code">QUERY (LAUNCHER APPS)</span>
+              </td>
+              <td data-i18n="p4Desc">Menampilkan daftar aplikasi di ponsel Anda pada tab Aplikasi agar Anda bisa memilih aplikasi mana yang boleh dibaca atau diblokir.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="perm-name" data-i18n="p5Name">Pemilih Berkas Audio &amp; Cadangan</span>
+                <span class="perm-code">Android Storage Access Framework</span>
+              </td>
+              <td data-i18n="p5Desc">Digunakan hanya ketika Anda secara sukarela memilih audio efek pembuka/penutup atau saat mengekspor/mengimpor cadangan setelan JSON. Kami tidak meminta izin akses seluruh penyimpanan media.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" data-i18n="sec3Callout">
+        <strong>Penting:</strong> Aplikasi <strong>Apa Sih</strong> bahkan tidak meminta izin akses internet di dalam manifes aplikasi, sehingga secara teknis aplikasi tidak dapat mengirimkan isi notifikasi atau data Anda ke server mana pun.
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="section-card" id="pihak-ketiga">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 data-i18n="sec4Title">Layanan Sistem &amp; Mesin Text-to-Speech (TTS)</h2>
+      </div>
+      <p data-i18n="sec4P1">
+        Untuk mengubah teks notifikasi menjadi suara, Apa Sih memanfaatkan mesin <strong>Text-to-Speech (TTS)</strong> bawaan sistem Android yang terpasang di perangkat Anda (seperti Layanan Ucapan Google atau mesin TTS pilihan Anda).
+      </p>
+      <p data-i18n="sec4P2">
+        Jika Anda memilih tombol untuk mengunduh paket suara bahasa tambahan, perangkat Anda akan membuka pengaturan TTS sistem resmi milik penyedia TTS tersebut. Selain komponen sistem bawaan perangkat ini, Apa Sih tidak menggunakan SDK pihak ketiga untuk iklan, pelacakan, maupun analitik.
+      </p>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="section-card" id="kendali">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 data-i18n="sec5Title">Penyimpanan, Cadangan &amp; Penghapusan Data</h2>
+      </div>
+      <p data-i18n="sec5Intro">
+        Anda memegang kendali penuh atas seluruh data lokal yang ada di dalam aplikasi:
+      </p>
+      <ul class="clean-list">
+        <li data-i18n="sec5Item1">
+          <strong>Hapus Riwayat &amp; Aturan Kapan Saja:</strong> Anda dapat menghapus item riwayat satu per satu, membersihkan seluruh riwayat, atau menghapus kata kunci serta aturan filter langsung dari dalam aplikasi.
+        </li>
+        <li data-i18n="sec5Item2">
+          <strong>Ekspor &amp; Impor Mandiri:</strong> Fitur ekspor menghasilkan berkas JSON berisi setelan dan daftar kata ke folder pilihan Anda secara lokal, tanpa melibatkan cloud kami.
+        </li>
+        <li data-i18n="sec5Item3">
+          <strong>Penghapusan Permanen:</strong> Menghapus data aplikasi melalui Setelan Android atau mencopot pemasangan (uninstall) Apa Sih akan menghapus seluruh basis data lokal secara permanen.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="section-card" id="anak">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2 data-i18n="sec6Title">Privasi Anak-Anak &amp; Pembaruan Kebijakan</h2>
+      </div>
+      <p data-i18n="sec6P1">
+        Apa Sih adalah aplikasi utilitas umum dan tidak ditujukan untuk mengumpulkan informasi pribadi dari anak di bawah usia 13 tahun (atau batas usia minimum menurut hukum setempat). Karena tidak ada data yang dikumpulkan ke server kami, tidak ada data anak-anak yang kami simpan.
+      </p>
+      <p data-i18n="sec6P2">
+        Apabila di masa mendatang terdapat pembaruan fitur yang memengaruhi cara kerja privasi aplikasi, kami akan memperbarui tanggal revisi di bagian atas halaman ini dengan penjelasan yang jelas dan transparan.
+      </p>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-card" id="kontak">
+      <h2 data-i18n="contactTitle">Ada Pertanyaan atau Masukan?</h2>
+      <p data-i18n="contactBody">
+        Kami selalu senang mendengar saran dari Anda! Jika Anda memiliki pertanyaan mengenai kebijakan privasi, izin aplikasi, atau penggunaan Apa Sih, silakan hubungi tim pengembang <strong>PixelDev</strong> dengan ramah melalui email di bawah ini.
+      </p>
+      <div class="contact-actions">
+        <a class="btn-primary" href="mailto:pixeldev.dnd@gmail.com?subject=Privasi%20Aplikasi%20Apa%20Sih">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>pixeldev.dnd@gmail.com</span>
+        </a>
+        <button type="button" class="btn-ghost" onclick="copyEmail()" data-i18n="copyBtn">
+          Salin Alamat Email
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerText">© 2026 PixelDev • Dibuat dengan sepenuh hati untuk pengguna Apa Sih.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const translations = {
+      id: {
+        pageTitle: "Kebijakan Privasi — Apa Sih (PixelDev)",
+        heroBadge: "Kebijakan Privasi Resmi",
+        heroTitle: "Privasi Anda di Aplikasi Apa Sih",
+        metaDev: "Pengembang: <strong>PixelDev</strong>",
+        metaUpdated: "Diperbarui: <strong>8 Desember 2026</strong>",
+        heroGreeting: "Hai! Terima kasih sudah mempercayakan <strong>Apa Sih</strong> sebagai asisten suara pembaca notifikasi Anda. Kami merancang aplikasi ini dengan prinsip sederhana yang jujur: pesan, isi notifikasi, dan kebiasaan Anda adalah milik Anda sepenuhnya. Semua pemrosesan berjalan langsung di ponsel Anda, dengan hangat, ramah, dan bebas pelacakan.",
+        pillLocal: "✓ 100% Diproses Lokal di Perangkat",
+        pillNoServer: "✓ Tanpa Server &amp; Tanpa Pengumpulan Data",
+        pillNoAds: "✓ Bebas Iklan &amp; Pelacak Pihak Ketiga",
+        tocTitle: "Navigasi Cepat",
+        toc1: "1. Komitmen Kami",
+        toc2: "2. Data di Perangkat",
+        toc3: "3. Izin Aplikasi",
+        toc4: "4. Layanan Sistem &amp; TTS",
+        toc5: "5. Kendali &amp; Hapus Data",
+        toc6: "6. Privasi Anak",
+        toc7: "7. Hubungi PixelDev",
+        card1Title: "Tidak Ada Pesan yang Keluar",
+        card1Body: "Isi pesan WhatsApp, email, atau notifikasi lain dibacakan secara langsung di ponsel Anda dan tidak pernah diunggah ke internet.",
+        card2Title: "Tanpa Akun, Tanpa Pelacak",
+        card2Body: "Anda tidak perlu login atau mendaftar. Kami tidak menanam SDK iklan, analitik perilaku, maupun pelacak lokasi.",
+        card3Title: "Kendali Penuh di Tangan Anda",
+        card3Body: "Anda bebas memilih aplikasi mana yang dibaca, menjeda layanan lewat Quick Settings, atau menghapus seluruh riwayat kapan saja.",
+        sec1Title: "Pengantar &amp; Komitmen Privasi",
+        sec1P1: "Kebijakan Privasi ini menjelaskan bagaimana <strong>PixelDev</strong> mengelola informasi saat Anda menggunakan aplikasi Android <strong>Apa Sih</strong> (ID paket: <code>pixeldev.apasih</code>). Kami berkomitmen menjaga ketenangan pikiran Anda dengan meminimalkan akses dan menjaga seluruh pemrosesan tetap berada di dalam perangkat Anda sendiri.",
+        sec1P2: "Singkatnya: <strong>PixelDev tidak mengumpulkan, menyimpan di server, menyewakan, maupun menjual data pribadi Anda dalam bentuk apa pun.</strong>",
+        sec2Title: "Informasi yang Diproses Secara Lokal",
+        sec2Intro: "Agar fitur pembacaan notifikasi berjalan cerdas sesuai keinginan Anda, Apa Sih hanya memproses dan menyimpan data berikut di penyimpanan internal lokal ponsel Anda (basis data lokal):",
+        sec2Item1: "<strong>Notifikasi Masuk Sementara &amp; Riwayat Lokal:</strong> Judul (pengirim), nama aplikasi, isi teks, dan waktu notifikasi dari aplikasi yang Anda izinkan diproses secara instan untuk disaring dan dibacakan melalui suara. Riwayat pembacaan disimpan secara lokal agar Anda dapat memutar ulang atau melihat log di tab Riwayat.",
+        sec2Item2: "<strong>Daftar Aplikasi &amp; Aturan Khusus:</strong> Pilihan mode daftar putih/hitam aplikasi, kata kunci prioritas, kata yang diabaikan, daftar kata sensor (beep), penggantian kata/nama aplikasi, dan jadwal Jangan Ganggu (DND).",
+        sec2Item3: "<strong>Preferensi Suara &amp; Tampilan:</strong> Bahasa antarmuka, pilihan suara TTS, kecepatan, pitch, pengaturan volume, mode headset, batas karakter, tema warna, serta berkas audio pembuka/penutup opsional yang Anda pilih sendiri dari penyimpanan perangkat.",
+        sec2Item4: "<strong>Status Panggilan &amp; Perangkat Keras Secara Real-Time:</strong> Status telepon (sedang menelepon atau siaga), sambungan headset kabel/Bluetooth, serta sensor akselerometer &amp; jarak (untuk fitur guncang untuk berhenti dan perlindungan layar penuh) hanya dibaca seketika di memori tanpa pernah direkam.",
+        sec3Title: "Izin Perangkat &amp; Tujuannya",
+        sec3Intro: "Kami hanya meminta izin yang benar-benar diperlukan agar fungsi utama aplikasi dapat bekerja dengan nyaman dan aman:",
+        tblPerm: "Izin Android",
+        tblWhy: "Tujuan Penggunaan",
+        p1Name: "Akses Notifikasi",
+        p1Desc: "Membaca notifikasi masuk secara real-time khusus untuk aplikasi yang Anda izinkan agar dapat dibacakan dengan suara.",
+        p2Name: "Status Panggilan Telepon",
+        p2Desc: "Mendeteksi saat panggilan masuk atau telepon berlangsung sehingga pembacaan suara otomatis dijeda dan tidak mengganggu percakapan Anda. Kami tidak membaca kontak, nomor telepon, maupun isi panggilan.",
+        p3Name: "Tampilkan Notifikasi &amp; Layanan Latar Depan",
+        p3Desc: "Menjaga layanan pembaca tetap stabil di latar belakang dan menampilkan notifikasi kontrol cepat (Jeda / Hentikan) saat pemantauan aktif.",
+        p4Name: "Daftar Aplikasi Terpasang",
+        p4Desc: "Menampilkan daftar aplikasi di ponsel Anda pada tab Aplikasi agar Anda bisa memilih aplikasi mana yang boleh dibaca atau diblokir.",
+        p5Name: "Pemilih Berkas Audio &amp; Cadangan",
+        p5Desc: "Digunakan hanya ketika Anda secara sukarela memilih audio efek pembuka/penutup atau saat mengekspor/mengimpor cadangan setelan JSON. Kami tidak meminta izin akses seluruh penyimpanan media.",
+        sec3Callout: "<strong>Penting:</strong> Aplikasi <strong>Apa Sih</strong> bahkan tidak meminta izin akses internet di dalam manifes aplikasi, sehingga secara teknis aplikasi tidak dapat mengirimkan isi notifikasi atau data Anda ke server mana pun.",
+        sec4Title: "Layanan Sistem &amp; Mesin Text-to-Speech (TTS)",
+        sec4P1: "Untuk mengubah teks notifikasi menjadi suara, Apa Sih memanfaatkan mesin <strong>Text-to-Speech (TTS)</strong> bawaan sistem Android yang terpasang di perangkat Anda (seperti Layanan Ucapan Google atau mesin TTS pilihan Anda).",
+        sec4P2: "Jika Anda memilih tombol untuk mengunduh paket suara bahasa tambahan, perangkat Anda akan membuka pengaturan TTS sistem resmi milik penyedia TTS tersebut. Selain komponen sistem bawaan perangkat ini, Apa Sih tidak menggunakan SDK pihak ketiga untuk iklan, pelacakan, maupun analitik.",
+        sec5Title: "Penyimpanan, Cadangan &amp; Penghapusan Data",
+        sec5Intro: "Anda memegang kendali penuh atas seluruh data lokal yang ada di dalam aplikasi:",
+        sec5Item1: "<strong>Hapus Riwayat &amp; Aturan Kapan Saja:</strong> Anda dapat menghapus item riwayat satu per satu, membersihkan seluruh riwayat, atau menghapus kata kunci serta aturan filter langsung dari dalam aplikasi.",
+        sec5Item2: "<strong>Ekspor &amp; Impor Mandiri:</strong> Fitur ekspor menghasilkan berkas JSON berisi setelan dan daftar kata ke folder pilihan Anda secara lokal, tanpa melibatkan cloud kami.",
+        sec5Item3: "<strong>Penghapusan Permanen:</strong> Menghapus data aplikasi melalui Setelan Android atau mencopot pemasangan (uninstall) Apa Sih akan menghapus seluruh basis data lokal secara permanen.",
+        sec6Title: "Privasi Anak-Anak &amp; Pembaruan Kebijakan",
+        sec6P1: "Apa Sih adalah aplikasi utilitas umum dan tidak ditujukan untuk mengumpulkan informasi pribadi dari anak di bawah usia 13 tahun (atau batas usia minimum menurut hukum setempat). Karena tidak ada data yang dikumpulkan ke server kami, tidak ada data anak-anak yang kami simpan.",
+        sec6P2: "Apabila di masa mendatang terdapat pembaruan fitur yang memengaruhi cara kerja privasi aplikasi, kami akan memperbarui tanggal revisi di bagian atas halaman ini dengan penjelasan yang jelas dan transparan.",
+        contactTitle: "Ada Pertanyaan atau Masukan?",
+        contactBody: "Kami selalu senang mendengar saran dari Anda! Jika Anda memiliki pertanyaan mengenai kebijakan privasi, izin aplikasi, atau penggunaan Apa Sih, silakan hubungi tim pengembang <strong>PixelDev</strong> dengan ramah melalui email di bawah ini.",
+        copyBtn: "Salin Alamat Email",
+        copiedToast: "Alamat email pixeldev.dnd@gmail.com disalin!",
+        footerText: "© 2026 PixelDev • Dibuat dengan sepenuh hati untuk pengguna Apa Sih."
+      },
+      en: {
+        pageTitle: "Privacy Policy — Apa Sih (PixelDev)",
+        heroBadge: "Official Privacy Policy",
+        heroTitle: "Your Privacy in Apa Sih",
+        metaDev: "Developer: <strong>PixelDev</strong>",
+        metaUpdated: "Last Updated: <strong>December 8, 2026</strong>",
+        heroGreeting: "Hello! Thank you for trusting <strong>Apa Sih</strong> as your voice notification reader companion. We built this app around a simple, honest promise: your messages, notifications, and habits belong strictly to you. All processing happens right on your phone—friendly, transparent, and tracker-free.",
+        pillLocal: "✓ 100% On-Device Local Processing",
+        pillNoServer: "✓ No Servers &amp; No Data Collection",
+        pillNoAds: "✓ Ad-Free &amp; No Third-Party Trackers",
+        tocTitle: "Quick Navigation",
+        toc1: "1. Our Commitment",
+        toc2: "2. On-Device Data",
+        toc3: "3. App Permissions",
+        toc4: "4. System TTS Engine",
+        toc5: "5. Control &amp; Deletion",
+        toc6: "6. Children's Privacy",
+        toc7: "7. Contact PixelDev",
+        card1Title: "No Messages Leave Your Phone",
+        card1Body: "Your WhatsApp chats, emails, and notifications are spoken directly on your phone and are never uploaded to the internet.",
+        card2Title: "No Account, No Trackers",
+        card2Body: "No sign-up or login required. We never include advertising SDKs, behavioral analytics, or location trackers.",
+        card3Title: "You Stay in Complete Control",
+        card3Body: "Choose exactly which apps are spoken, pause anytime via Quick Settings, or clear your local history in one tap.",
+        sec1Title: "Introduction &amp; Privacy Commitment",
+        sec1P1: "This Privacy Policy explains how <strong>PixelDev</strong> handles information when you use the Android app <strong>Apa Sih</strong> (package ID: <code>pixeldev.apasih</code>). We are dedicated to protecting your peace of mind by minimizing device access and keeping every step of processing on your own device.",
+        sec1P2: "In short: <strong>PixelDev does not collect, store on remote servers, rent, or sell your personal data in any form.</strong>",
+        sec2Title: "Information Processed Locally on Your Device",
+        sec2Intro: "To make smart voice notifications work smoothly according to your rules, Apa Sih only processes and stores the following data inside your phone's local storage (local database):",
+        sec2Item1: "<strong>Incoming Notifications &amp; Local History:</strong> Notification titles (senders), app names, message text, and timestamps from apps you allow are processed instantly for filtering and speech output. Spoken history is stored locally so you can replay or review entries in the History tab.",
+        sec2Item2: "<strong>App Allow/Block Lists &amp; Custom Rules:</strong> Selected app modes, priority keywords, ignored keywords, profanity beep words, spoken word/app name replacements, and Do Not Disturb (DND) schedules.",
+        sec2Item3: "<strong>Voice &amp; Appearance Preferences:</strong> App language, TTS voice choice, speed, pitch, volume behavior, headset settings, character limits, color accent, and optional intro/outro audio clips chosen by you from your device.",
+        sec2Item4: "<strong>Real-Time Call &amp; Hardware Signals:</strong> Phone call state (active call or idle), wired/Bluetooth headset connection status, and accelerometer/proximity sensor readings (for Shake to Stop and full-screen reader protection) are checked transiently in memory and are never recorded.",
+        sec3Title: "Device Permissions &amp; Why We Ask",
+        sec3Intro: "We only request permissions strictly essential for the app's core features to work smoothly and safely:",
+        tblPerm: "Android Permission",
+        tblWhy: "Purpose",
+        p1Name: "Notification Access",
+        p1Desc: "Reads incoming notifications in real time exclusively for apps you permit so they can be read aloud.",
+        p2Name: "Phone Call State",
+        p2Desc: "Detects incoming or active phone calls so voice reading pauses automatically without interrupting your call. We never read contacts, phone numbers, or call audio.",
+        p3Name: "Post Notifications &amp; Foreground Service",
+        p3Desc: "Keeps the reader reliable in the background and displays a persistent status notification with quick Pause / Stop controls while monitoring is active.",
+        p4Name: "Installed Launcher Apps",
+        p4Desc: "Lists installed apps in the Apps tab so you can easily pick which apps are allowed or blocked from being spoken.",
+        p5Name: "Document Picker for Audio &amp; Backups",
+        p5Desc: "Used only when you voluntarily select an intro/outro audio file or export/import a local JSON settings backup. We do not request broad media storage access.",
+        sec3Callout: "<strong>Important:</strong> <strong>Apa Sih</strong> does not even declare an internet permission in its app manifest, meaning it is technically incapable of sending your notification contents or settings to any remote server.",
+        sec4Title: "System Services &amp; Text-to-Speech (TTS) Engine",
+        sec4P1: "To convert notification text into speech, Apa Sih relies on the built-in Android <strong>Text-to-Speech (TTS)</strong> engine installed on your device (such as Google Speech Services or your preferred TTS engine).",
+        sec4P2: "If you choose to download additional TTS language voice packs, your device opens the official system TTS settings provided by that engine. Beyond this standard system feature, Apa Sih uses zero third-party SDKs for ads, analytics, or tracking.",
+        sec5Title: "Data Storage, Backup &amp; Deletion",
+        sec5Intro: "You have full ownership and control over all local data stored by the app:",
+        sec5Item1: "<strong>Delete History &amp; Rules Anytime:</strong> Remove individual history entries, clear all history, or delete keywords and filter rules directly inside the app.",
+        sec5Item2: "<strong>Self-Managed Export &amp; Import:</strong> Backups create a local JSON file containing your preferences and word rules in a folder of your choice—never on our cloud.",
+        sec5Item3: "<strong>Permanent Removal:</strong> Clearing app storage in Android Settings or uninstalling Apa Sih permanently deletes the entire local database.",
+        sec6Title: "Children's Privacy &amp; Policy Updates",
+        sec6P1: "Apa Sih is a general-purpose utility app and does not knowingly collect personal information from children under 13 (or the applicable minimum age in your region). Because zero personal data is sent to our servers, we retain no children's data.",
+        sec6P2: "If future updates introduce changes that affect how privacy works in the app, we will update the revision date at the top of this page with clear and transparent details.",
+        contactTitle: "Questions or Feedback?",
+        contactBody: "We are always happy to hear from you! If you have any questions about this privacy policy, permissions, or using Apa Sih, please reach out to <strong>PixelDev</strong> warmly via email below.",
+        copyBtn: "Copy Email Address",
+        copiedToast: "Copied pixeldev.dnd@gmail.com to clipboard!",
+        footerText: "© 2026 PixelDev • Crafted with care for Apa Sih users."
+      }
+    };
+
+    let currentLang = "id";
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = translations[lang].pageTitle;
+
+      document.getElementById("btn-id").classList.toggle("active", lang === "id");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key] !== undefined) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function copyEmail() {
+      const email = "pixeldev.dnd@gmail.com";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast(translations[currentLang].copiedToast);
+        }).catch(() => {
+          showToast(email);
+        });
+      } else {
+        showToast(email);
+      }
+    }
+  </script>
+</body>
+</html>
